@@ -89,7 +89,7 @@
     </div>
 
     <!-- Scroll Down Indicator -->
-    <a
+    <!-- <a
       href="#about"
       class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-slate-400 hover:text-primary dark:hover:text-primary-light transition-colors duration-300 group z-20 animate-fadeInUp"
       style="animation-delay: 600ms;"
@@ -99,7 +99,7 @@
       <div class="w-6 h-10 border-2 border-current rounded-full flex justify-center p-1">
         <div class="w-1 h-2 bg-current rounded-full animate-bounce"></div>
       </div>
-    </a>
+    </a> -->
   </section>
 </template>
 
