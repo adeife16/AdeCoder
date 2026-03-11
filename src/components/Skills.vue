@@ -1,42 +1,58 @@
 <template>
-  <section class="py-24 px-6 bg-white dark:bg-gray-900 relative overflow-hidden" id="skills">
-    <!-- Decorative background element -->
-    <div class="absolute bottom-0 left-0 w-1/3 h-1/3 bg-indigo-100 dark:bg-indigo-900/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2"></div>
-    
+  <section class="py-24 px-4 sm:px-6 lg:px-8 bg-white dark:bg-gray-900 relative overflow-hidden transition-colors duration-500" id="skills" ref="sectionRef">
+    <!-- Decorative background elements -->
+    <div class="absolute bottom-0 left-0 w-[40rem] h-[40rem] bg-emerald-500/10 dark:bg-emerald-500/5 rounded-full blur-[100px] translate-y-1/2 -translate-x-1/3 pointer-events-none"></div>
+    <div class="absolute top-20 right-10 w-72 h-72 bg-primary/10 dark:bg-primary/5 rounded-full blur-[80px] pointer-events-none"></div>
+
     <div class="max-w-6xl mx-auto relative z-10">
       <!-- Section Header -->
-      <div class="text-center mb-16 animate-fadeInUp">
-        <span class="text-indigo-600 dark:text-indigo-400 font-semibold text-sm uppercase tracking-wide">
-          My Expertise
+      <div 
+        class="text-center mb-20 transition-all duration-1000 transform"
+        :class="isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'"
+      >
+        <span class="inline-block py-1 px-3 rounded-full bg-emerald-500/10 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400 font-semibold text-xs tracking-widest uppercase mb-4">
+          Expertise
         </span>
-        <h2 class="text-4xl md:text-5xl font-bold mt-2 text-gray-900 dark:text-white font-display">
-          Skills & Tools
+        <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold mt-2 text-slate-900 dark:text-white font-display">
+          My Toolkit
         </h2>
-        <div class="w-20 h-1 bg-indigo-600 dark:bg-indigo-400 mx-auto mt-4"></div>
-        <p class="text-gray-600 dark:text-gray-400 mt-6 max-w-2xl mx-auto">
-          A comprehensive toolkit for building modern, scalable applications from frontend to backend
+        <p class="text-slate-600 dark:text-slate-400 mt-6 max-w-2xl mx-auto text-lg font-light">
+          A curated ecosystem of modern technologies I use to architect robust from end to end.
         </p>
       </div>
 
       <!-- Skills Categories -->
-      <div class="space-y-12">
+      <div class="space-y-16">
+        
         <!-- Frontend Skills -->
-        <div class="animate-fadeInUp animation-delay-200">
-          <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-2">
-            <span class="w-2 h-2 bg-indigo-600 dark:bg-indigo-400 rounded-full"></span>
-            Frontend Development
-          </h3>
-          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+        <div class="transition-all duration-1000 delay-200 transform" :class="isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'">
+          <div class="flex items-center gap-4 mb-8">
+            <div class="h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent flex-1"></div>
+            <h3 class="text-2xl font-display font-bold text-slate-900 dark:text-white flex items-center gap-3">
+              <span class="flex h-3 w-3 relative">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-40"></span>
+                <span class="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
+              </span>
+              Frontend & UI
+            </h3>
+            <div class="h-px bg-gradient-to-r from-primary/30 via-transparent to-transparent flex-1"></div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 lg:gap-6">
             <div
-              v-for="skill in frontendSkills"
+              v-for="(skill, index) in frontendSkills"
               :key="skill.name"
-              class="group bg-gray-50 dark:bg-gray-800 p-6 rounded-2xl border-2 border-transparent hover:border-indigo-600 dark:hover:border-indigo-400 transition-all duration-300 hover:shadow-xl hover:-translate-y-1"
+              class="relative group rounded-3xl bg-white dark:bg-dark-card border border-slate-100 dark:border-white/5 hover:-translate-y-2 transition-transform duration-300"
+              :style="{ transitionDelay: `${index * 50}ms` }"
             >
-              <div class="flex flex-col items-center justify-center space-y-3">
-                <div class="w-14 h-14 flex items-center justify-center">
-                  <img :src="skill.icon" :alt="skill.name" class="w-full h-full object-contain group-hover:scale-110 transition-transform duration-300" />
+              <div class="absolute inset-0 bg-gradient-to-br from-primary/20 to-purple-500/20 rounded-3xl opacity-0 group-hover:opacity-100 blur transition-opacity duration-300 -z-10"></div>
+              <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-primary/5 dark:from-primary/10 to-transparent rounded-b-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              
+              <div class="relative p-6 flex flex-col items-center justify-center space-y-4">
+                <div class="w-16 h-16 flex items-center justify-center filter drop-shadow-md group-hover:scale-110 transition-transform duration-300">
+                  <img :src="skill.icon" :alt="skill.name" class="w-full h-full object-contain" />
                 </div>
-                <span class="text-sm font-semibold text-gray-700 dark:text-gray-200 text-center">
+                <span class="text-sm font-semibold text-slate-700 dark:text-slate-200 text-center tracking-wide">
                   {{ skill.name }}
                 </span>
               </div>
@@ -45,22 +61,34 @@
         </div>
 
         <!-- Backend Skills -->
-        <div class="animate-fadeInUp animation-delay-300">
-          <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-2">
-            <span class="w-2 h-2 bg-indigo-600 dark:bg-indigo-400 rounded-full"></span>
-            Backend Development
-          </h3>
-          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+        <div class="transition-all duration-1000 delay-400 transform" :class="isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'">
+          <div class="flex items-center gap-4 mb-8">
+            <div class="h-px bg-gradient-to-r from-transparent via-emerald-500/30 to-transparent flex-1"></div>
+            <h3 class="text-2xl font-display font-bold text-slate-900 dark:text-white flex items-center gap-3">
+              <span class="flex h-3 w-3 relative">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-40"></span>
+                <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+              </span>
+              Backend & APIs
+            </h3>
+            <div class="h-px bg-gradient-to-r from-emerald-500/30 via-transparent to-transparent flex-1"></div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 lg:gap-6 justify-center">
             <div
-              v-for="skill in backendSkills"
+              v-for="(skill, index) in backendSkills"
               :key="skill.name"
-              class="group bg-gray-50 dark:bg-gray-800 p-6 rounded-2xl border-2 border-transparent hover:border-indigo-600 dark:hover:border-indigo-400 transition-all duration-300 hover:shadow-xl hover:-translate-y-1"
+              class="relative group rounded-3xl bg-white dark:bg-dark-card border border-slate-100 dark:border-white/5 hover:-translate-y-2 transition-transform duration-300"
+              :style="{ transitionDelay: `${index * 50}ms` }"
             >
-              <div class="flex flex-col items-center justify-center space-y-3">
-                <div class="w-14 h-14 flex items-center justify-center">
-                  <img :src="skill.icon" :alt="skill.name" class="w-full h-full object-contain group-hover:scale-110 transition-transform duration-300" />
+              <div class="absolute inset-0 bg-gradient-to-br from-emerald-500/20 to-teal-500/20 rounded-3xl opacity-0 group-hover:opacity-100 blur transition-opacity duration-300 -z-10"></div>
+              <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-emerald-500/5 dark:from-emerald-500/10 to-transparent rounded-b-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              
+              <div class="relative p-6 flex flex-col items-center justify-center space-y-4">
+                <div class="w-16 h-16 flex items-center justify-center filter drop-shadow-md group-hover:scale-110 transition-transform duration-300">
+                  <img :src="skill.icon" :alt="skill.name" class="w-full h-full object-contain" />
                 </div>
-                <span class="text-sm font-semibold text-gray-700 dark:text-gray-200 text-center">
+                <span class="text-sm font-semibold text-slate-700 dark:text-slate-200 text-center tracking-wide">
                   {{ skill.name }}
                 </span>
               </div>
@@ -69,34 +97,50 @@
         </div>
 
         <!-- Database & DevOps Skills -->
-        <div class="animate-fadeInUp animation-delay-400">
-          <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-2">
-            <span class="w-2 h-2 bg-indigo-600 dark:bg-indigo-400 rounded-full"></span>
-            Database & DevOps
-          </h3>
-          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+        <div class="transition-all duration-1000 delay-[600ms] transform" :class="isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'">
+          <div class="flex items-center gap-4 mb-8">
+            <div class="h-px bg-gradient-to-r from-transparent via-amber-500/30 to-transparent flex-1"></div>
+            <h3 class="text-2xl font-display font-bold text-slate-900 dark:text-white flex items-center gap-3">
+              <span class="flex h-3 w-3 relative">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-500 opacity-40"></span>
+                <span class="relative inline-flex rounded-full h-3 w-3 bg-amber-500"></span>
+              </span>
+              Data & Infrastructure
+            </h3>
+            <div class="h-px bg-gradient-to-r from-amber-500/30 via-transparent to-transparent flex-1"></div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 lg:gap-6 justify-center">
             <div
-              v-for="skill in devopsSkills"
+              v-for="(skill, index) in devopsSkills"
               :key="skill.name"
-              class="group bg-gray-50 dark:bg-gray-800 p-6 rounded-2xl border-2 border-transparent hover:border-indigo-600 dark:hover:border-indigo-400 transition-all duration-300 hover:shadow-xl hover:-translate-y-1"
+              class="relative group rounded-3xl bg-white dark:bg-dark-card border border-slate-100 dark:border-white/5 hover:-translate-y-2 transition-transform duration-300"
+              :style="{ transitionDelay: `${index * 50}ms` }"
             >
-              <div class="flex flex-col items-center justify-center space-y-3">
-                <div class="w-14 h-14 flex items-center justify-center">
-                  <img :src="skill.icon" :alt="skill.name" class="w-full h-full object-contain group-hover:scale-110 transition-transform duration-300" />
+              <div class="absolute inset-0 bg-gradient-to-br from-amber-500/20 to-orange-500/20 rounded-3xl opacity-0 group-hover:opacity-100 blur transition-opacity duration-300 -z-10"></div>
+              <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-amber-500/5 dark:from-amber-500/10 to-transparent rounded-b-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              
+              <div class="relative p-6 flex flex-col items-center justify-center space-y-4">
+                <div class="w-16 h-16 flex items-center justify-center filter drop-shadow-md group-hover:scale-110 transition-transform duration-300">
+                  <img :src="skill.icon" :alt="skill.name" class="w-full h-full object-contain" />
                 </div>
-                <span class="text-sm font-semibold text-gray-700 dark:text-gray-200 text-center">
+                <span class="text-sm font-semibold text-slate-700 dark:text-slate-200 text-center tracking-wide">
                   {{ skill.name }}
                 </span>
               </div>
             </div>
           </div>
         </div>
+
       </div>
     </div>
   </section>
 </template>
 
 <script setup>
+import { ref } from 'vue';
+import { useIntersectionObserver } from '@vueuse/core';
+
 import vuejs from "../assets/icons/vuejs.svg";
 import react from "../assets/icons/react.svg";
 import tailwind from "../assets/icons/tailwind.svg";
@@ -139,35 +183,17 @@ const devopsSkills = [
   { name: "Git", icon: git },
   { name: "Linux", icon: linux },
 ];
+
+const sectionRef = ref(null);
+const isVisible = ref(false);
+
+useIntersectionObserver(
+  sectionRef,
+  ([{ isIntersecting }]) => {
+    if (isIntersecting && !isVisible.value) {
+      isVisible.value = true;
+    }
+  },
+  { threshold: 0.1 }
+);
 </script>
-
-<style scoped>
-/* Fade in up animation */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-fadeInUp {
-  animation: fadeInUp 0.8s ease-out forwards;
-  opacity: 0;
-}
-
-.animation-delay-200 {
-  animation-delay: 0.2s;
-}
-
-.animation-delay-300 {
-  animation-delay: 0.3s;
-}
-
-.animation-delay-400 {
-  animation-delay: 0.4s;
-}
-</style>

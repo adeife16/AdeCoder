@@ -1,106 +1,103 @@
 <template>
   <section
     id="hero"
-    class="relative min-h-screen flex items-center justify-center px-6 md:px-12 overflow-hidden bg-white dark:bg-gray-900"
+    class="relative min-h-screen flex items-center justify-center pt-20 pb-12 px-4 sm:px-6 lg:px-8 overflow-hidden bg-gray-50 dark:bg-dark transition-colors duration-500"
   >
-    <!-- Animated Background Elements -->
-    <div class="absolute inset-0 overflow-hidden pointer-events-none">
-      <div
-        v-for="i in 6"
-        :key="i"
-        class="absolute rounded-full bg-indigo-100 dark:bg-indigo-900/20 animate-float"
-        :style="{
-          width: `${Math.random() * 300 + 100}px`,
-          height: `${Math.random() * 300 + 100}px`,
-          left: `${Math.random() * 100}%`,
-          top: `${Math.random() * 100}%`,
-          animationDelay: `${i * 0.5}s`,
-          animationDuration: `${Math.random() * 10 + 15}s`
-        }"
+    <!-- Modern Deep Ambient Background Elements -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+      <!-- Glow Orb 1 -->
+      <div 
+        class="absolute -top-[20%] -left-[10%] w-[50%] h-[50%] rounded-full opacity-30 dark:opacity-20 blur-[100px] bg-gradient-to-r from-primary to-purple-500 animate-float"
+        style="animation-duration: 20s;"
       ></div>
+      <!-- Glow Orb 2 -->
+      <div 
+        class="absolute top-[20%] -right-[15%] w-[60%] h-[60%] rounded-full opacity-20 dark:opacity-15 blur-[120px] bg-gradient-to-l from-emerald-400 to-primary animate-float"
+        style="animation-duration: 25s; animation-delay: -5s;"
+      ></div>
+      <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPgo8cmVjdCB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuMDUiLz4KPC9zdmc+')] opacity-20 dark:opacity-5 mix-blend-overlay pointer-events-none"></div>
     </div>
 
     <!-- Main Content -->
-    <div class="relative z-10 max-w-5xl mx-auto">
-      <div class="text-center space-y-8">
-        <!-- Greeting with staggered animation -->
-        <div class="space-y-2 animate-fadeInUp">
-          <p class="text-indigo-600 dark:text-indigo-400 text-lg md:text-xl font-medium tracking-wide">
-            Hello, I'm
-          </p>
-          <h1 class="text-6xl md:text-7xl lg:text-8xl font-display font-bold text-gray-900 dark:text-white">
+    <div class="relative z-10 w-full max-w-6xl mx-auto flex flex-col items-center text-center">
+      
+      <!-- Greeting Pill -->
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass dark:glass-dark mb-8 animate-fadeInUp">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span class="text-sm font-medium tracking-wide text-slate-700 dark:text-slate-300">Available for new opportunities</span>
+      </div>
+
+      <!-- Main Headline Flow -->
+      <div class="space-y-4 mb-8">
+        <h1 class="text-5xl sm:text-7xl md:text-8xl lg:text-[7rem] font-display font-bold tracking-tight text-slate-900 dark:text-white leading-[1.1] animate-fadeInUp" style="animation-delay: 100ms;">
+          Hello, I'm <br class="md:hidden" />
+          <span class="text-gradient relative">
             Opeyemi
-          </h1>
-        </div>
+            <!-- Decorative underline for name -->
+            <svg class="absolute w-full h-3 -bottom-1 left-0 text-primary opacity-50 dark:opacity-70" viewBox="0 0 100 10" preserveAspectRatio="none">
+              <path d="M0 5 Q 50 10 100 5" stroke="currentColor" stroke-width="3" fill="none" />
+            </svg>
+          </span>
+        </h1>
+      </div>
 
-        <!-- Role/Title with delay -->
-        <div class="animate-fadeInUp animation-delay-200">
-          <p class="text-2xl md:text-3xl lg:text-4xl font-medium text-gray-700 dark:text-gray-300 max-w-3xl mx-auto leading-tight">
-            Innovative software developer shaping seamless, beautiful experiences
-          </p>
-        </div>
+      <!-- Subheadline -->
+      <p class="max-w-3xl text-lg sm:text-xl md:text-2xl text-slate-600 dark:text-slate-400 font-body animate-fadeInUp font-light leading-relaxed mb-12" style="animation-delay: 200ms;">
+        I engineer <strong class="font-medium text-slate-900 dark:text-slate-200">beautiful</strong>, performant digital experiences. Transforming complex problems into elegant, user-centric solutions.
+      </p>
 
-        <!-- CTA Buttons with delay -->
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-6 animate-fadeInUp animation-delay-400">
+      <!-- CTA Action Group -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-5 w-full sm:w-auto animate-fadeInUp" style="animation-delay: 300ms;">
+        <!-- Primary CTA with glow effect -->
+        <div class="relative group w-full sm:w-auto">
+          <div class="absolute -inset-1 bg-gradient-to-r from-primary to-purple-600 rounded-2xl blur opacity-25 group-hover:opacity-60 transition duration-500 group-hover:duration-200"></div>
           <a
             href="#projects"
-            class="group relative px-8 py-4 bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 text-white font-semibold rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5 overflow-hidden"
+            class="relative flex items-center justify-center gap-3 w-full sm:w-auto px-8 py-4 bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-semibold rounded-2xl hover:scale-[1.02] transition-transform duration-300"
           >
-            <span class="relative z-10 flex items-center gap-2">
-              View My Work
-              <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-              </svg>
-            </span>
-          </a>
-          
-          <a
-            href="#contact"
-            class="px-8 py-4 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 text-gray-900 dark:text-white font-semibold rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5 border-2 border-gray-200 dark:border-gray-700"
-          >
-            Get In Touch
+            Explore My Work
+            <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
           </a>
         </div>
+        
+        <!-- Secondary CTA -->
+        <a
+          href="#contact"
+          class="w-full sm:w-auto px-8 py-4 bg-white/50 dark:bg-slate-800/50 backdrop-blur-md border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white font-semibold rounded-2xl hover:bg-white dark:hover:bg-slate-800 transition-all duration-300 hover:shadow-lg"
+        >
+          Let's Talk
+        </a>
+      </div>
 
-        <!-- Social Links with delay -->
-        <div class="flex items-center justify-center gap-4 pt-8 animate-fadeInUp animation-delay-600">
-          <a
-            v-for="social in socials"
-            :key="social.name"
-            :href="social.url"
-            :aria-label="social.name"
-            class="p-3 bg-gray-100 dark:bg-gray-800 hover:bg-indigo-100 dark:hover:bg-indigo-900/30 text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 rounded-xl transition-all duration-300 hover:-translate-y-1"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <component :is="social.icon" class="w-5 h-5" />
-          </a>
-        </div>
+      <!-- Social Links Row -->
+      <div class="flex items-center justify-center gap-6 mt-16 animate-fadeInUp" style="animation-delay: 400ms;">
+        <a
+          v-for="social in socials"
+          :key="social.name"
+          :href="social.url"
+          :aria-label="social.name"
+          class="group relative text-slate-500 dark:text-slate-400 hover:text-primary dark:hover:text-primary-light transition-colors duration-300"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <div class="absolute inset-0 bg-primary/10 rounded-full scale-0 group-hover:scale-150 transition-transform duration-300 -z-10"></div>
+          <component :is="social.icon" class="w-6 h-6 transform group-hover:-translate-y-1 transition-transform duration-300" />
+        </a>
       </div>
     </div>
 
     <!-- Scroll Down Indicator -->
     <a
       href="#about"
-      class="absolute bottom-10 left-1/2 transform -translate-x-1/2 text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors duration-300 group"
+      class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-slate-400 hover:text-primary dark:hover:text-primary-light transition-colors duration-300 group z-20 animate-fadeInUp"
+      style="animation-delay: 600ms;"
       aria-label="Scroll to About section"
     >
-      <div class="flex flex-col items-center gap-2 animate-bounce">
-        <span class="text-sm font-medium">Scroll Down</span>
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="32"
-          height="32"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          class="group-hover:translate-y-1 transition-transform duration-300"
-        >
-          <path d="M12 5v14M19 12l-7 7-7-7" />
-        </svg>
+      <span class="text-xs font-medium tracking-widest uppercase">Scroll</span>
+      <div class="w-6 h-10 border-2 border-current rounded-full flex justify-center p-1">
+        <div class="w-1 h-2 bg-current rounded-full animate-bounce"></div>
       </div>
     </a>
   </section>
@@ -148,70 +145,5 @@ const socials = [
 </script>
 
 <style scoped>
-/* Fade in up animation */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-fadeInUp {
-  animation: fadeInUp 0.8s ease-out forwards;
-  opacity: 0;
-}
-
-.animation-delay-200 {
-  animation-delay: 0.2s;
-}
-
-.animation-delay-400 {
-  animation-delay: 0.4s;
-}
-
-.animation-delay-600 {
-  animation-delay: 0.6s;
-}
-
-/* Floating animation for background elements */
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0) translateX(0) scale(1);
-    opacity: 0.05;
-  }
-  25% {
-    transform: translateY(-30px) translateX(20px) scale(1.1);
-    opacity: 0.08;
-  }
-  50% {
-    transform: translateY(-60px) translateX(-20px) scale(1);
-    opacity: 0.05;
-  }
-  75% {
-    transform: translateY(-30px) translateX(-40px) scale(0.9);
-    opacity: 0.03;
-  }
-}
-
-.animate-float {
-  animation: float linear infinite;
-}
-
-/* Bounce animation (Tailwind default) */
-@keyframes bounce {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-}
-
-.animate-bounce {
-  animation: bounce 2s ease-in-out infinite;
-}
+/* Scoped styles omitted, leveraging global Tailwind config animations for better performance and consistency */
 </style>
