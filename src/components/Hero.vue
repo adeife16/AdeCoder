@@ -21,11 +21,6 @@
     <!-- Main Content -->
     <div class="relative z-10 w-full max-w-6xl mx-auto flex flex-col items-center text-center">
       
-      <!-- Greeting Pill -->
-      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass dark:glass-dark mb-8 animate-fadeInUp">
-        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-        <span class="text-sm font-medium tracking-wide text-slate-700 dark:text-slate-300">Available for new opportunities</span>
-      </div>
 
       <!-- Main Headline Flow -->
       <div class="space-y-4 mb-8">
@@ -47,7 +42,7 @@
       </p>
 
       <!-- CTA Action Group -->
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-5 w-full sm:w-auto animate-fadeInUp" style="animation-delay: 300ms;">
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto animate-fadeInUp" style="animation-delay: 300ms;">
         <!-- Primary CTA with glow effect -->
         <div class="relative group w-full sm:w-auto">
           <div class="absolute -inset-1 bg-gradient-to-r from-primary to-purple-600 rounded-2xl blur opacity-25 group-hover:opacity-60 transition duration-500 group-hover:duration-200"></div>
@@ -65,9 +60,22 @@
         <!-- Secondary CTA -->
         <a
           href="#contact"
-          class="w-full sm:w-auto px-8 py-4 bg-white/50 dark:bg-slate-800/50 backdrop-blur-md border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white font-semibold rounded-2xl hover:bg-white dark:hover:bg-slate-800 transition-all duration-300 hover:shadow-lg"
+          class="w-full sm:w-auto px-8 py-4 bg-white/50 dark:bg-slate-800/50 backdrop-blur-md border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white font-semibold rounded-2xl hover:bg-white dark:hover:bg-slate-800 transition-all duration-300 hover:shadow-lg text-center"
         >
           Let's Talk
+        </a>
+
+        <!-- Download Resume CTA -->
+        <a
+          :href="resumeUrl"
+          download="OpeyemiDada_Resume.pdf"
+          target="_blank"
+          class="w-full sm:w-auto px-8 py-4 bg-white/50 dark:bg-slate-800/50 backdrop-blur-md border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white font-semibold rounded-2xl hover:bg-white dark:hover:bg-slate-800 transition-all duration-300 hover:shadow-lg flex items-center justify-center gap-2"
+        >
+          <span>My Resume</span>
+          <!-- <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg> -->
         </a>
       </div>
 
@@ -105,6 +113,7 @@
 
 <script setup>
 import { h } from 'vue';
+import resumeUrl from '../assets/docs/OpeyemiDada.pdf';
 
 // Social media icons as simple SVG components
 const GithubIcon = () => h('svg', {

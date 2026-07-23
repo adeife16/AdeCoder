@@ -91,8 +91,8 @@
               :class="isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'"
             >
               <a
-                href="../assets/OpeyemiDada.pdf"
-                download
+                :href="resumeUrl"
+                download="OpeyemiDada_Resume.pdf"
                 class="flex items-center justify-center w-12 h-12 rounded-full bg-primary/10 text-primary dark:bg-primary/20 dark:text-primary-light group-hover:bg-primary group-hover:text-white transition-all duration-300 mb-3"
                 aria-label="Download CV"
               >
@@ -113,6 +113,7 @@
 <script setup>
 import { ref } from 'vue';
 import { useIntersectionObserver } from '@vueuse/core';
+import resumeUrl from '../assets/docs/OpeyemiDada.pdf';
 
 const sectionRef = ref(null);
 const isVisible = ref(false);
