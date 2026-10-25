@@ -10,9 +10,6 @@
         class="transition-all duration-1000 transform"
         :class="isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'"
       >
-        <span class="inline-block py-1 px-3 rounded-full bg-primary/10 text-primary dark:bg-primary-dark/30 dark:text-primary-light font-semibold text-xs tracking-widest uppercase mb-4">
-          Connect
-        </span>
         <h2 class="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-slate-900 dark:text-white mb-6">
           Ready to Collaborate?
         </h2>
@@ -86,8 +83,7 @@
         class="mt-20 text-sm font-medium text-slate-500 dark:text-slate-400 font-display tracking-wide transition-all duration-1000 delay-500 transform"
         :class="isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'"
       >
-        &copy; {{ new Date().getFullYear() }} Opeyemi Dada. Engineered with code and coffee <span class="text-rose-500">&hearts;</span>
-      </p>
+        &copy; {{ new Date().getFullYear() }}</p>
     </div>
   </section>
 </template>

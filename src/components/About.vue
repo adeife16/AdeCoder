@@ -14,9 +14,6 @@
         class="text-center mb-16 transition-all duration-1000 transform"
         :class="isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'"
       >
-        <span class="inline-block py-1 px-3 rounded-full bg-primary/10 text-primary dark:bg-primary-dark/30 dark:text-primary-light font-semibold text-xs tracking-widest uppercase mb-4">
-          Discover
-        </span>
         <h2 class="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-slate-900 dark:text-white mb-6">
           Who I Am
         </h2>
@@ -37,15 +34,6 @@
               alt="Opeyemi working"
               class="relative z-10 w-full h-full object-cover rounded-2xl shadow-lg border border-white/10 grayscale-[20%] group-hover:grayscale-0 transition-all duration-500"
             />
-            
-            <!-- Floating Badge -->
-            <div class="absolute bottom-6 -right-2 lg:-right-6 glass !bg-white/90 dark:!bg-slate-900/90 py-3 px-5 rounded-2xl shadow-xl flex items-center gap-3 animate-float whitespace-nowrap z-20">
-              <span class="relative flex h-3 w-3">
-                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
-              </span>
-              <span class="text-sm font-bold text-slate-800 dark:text-slate-200">Open to work</span>
-            </div>
           </div>
         </div>
 

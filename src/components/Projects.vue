@@ -14,11 +14,8 @@
         class="text-center mb-20 transition-all duration-1000 transform"
         :class="isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'"
       >
-        <span class="inline-block py-1 px-3 rounded-full bg-primary/10 text-primary dark:bg-primary-dark/30 dark:text-primary-light font-semibold text-xs tracking-widest uppercase mb-4">
-          Portfolio
-        </span>
         <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold mt-2 text-slate-900 dark:text-white font-display">
-          Featured Work
+         Portfolio
         </h2>
         <p class="text-slate-600 dark:text-slate-400 mt-6 max-w-2xl mx-auto text-lg font-light">
           A selection of robust applications showcasing my capability to deliver scalable full-stack solutions.
@@ -73,34 +70,17 @@
 
             <!-- View Project Link (Bottom anchored) -->
             <div class="absolute bottom-8 left-8 right-8 mt-auto flex justify-between items-center group/link mt-4 pt-4 border-t border-slate-100 dark:border-slate-800">
-              <a
-                :href="project.link"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 text-primary dark:text-primary-light hover:text-indigo-700 dark:hover:text-indigo-300 font-semibold transition-colors duration-300 before:absolute before:inset-0"
-                aria-label="View Project Source"
-              >
-                <span class="relative overflow-hidden">
-                  <span class="block transition-transform duration-300 group-hover/link:-translate-y-full">Source Code</span>
-                  <span class="absolute inset-0 transition-transform duration-300 translate-y-full group-hover/link:translate-y-0 text-indigo-700 dark:text-indigo-300">View on Github</span>
-                </span>
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="w-5 h-5 group-hover/link:translate-x-1 group-hover/link:-translate-y-1 transition-transform duration-300"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                </svg>
-              </a>
+
+          
+                <span v-if="project.source" class="block transition-transform duration-300 "><a :href="project.source" target="_blank" rel="noopener noreferrer">Source Code</a></span>
+                <span v-if="project.demo" class="absolute inset-0 transition-transform duration-300 translate-y-full  text-indigo-700 dark:text-indigo-300"><a :href="project.demo" target="_blank" rel="noopener noreferrer">{{project.urlTitle}}</a></span>
             </div>
           </div>
         </div>
       </div>
 
       <!-- View All Projects Button -->
-      <div 
+      <!-- <div 
         class="text-center mt-20 transition-all duration-1000 delay-[600ms] transform"
         :class="isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'"
       >
@@ -118,7 +98,7 @@
             Explore More on GitHub
           </a>
         </div>
-      </div>
+      </div> -->
     </div>
   </section>
 </template>
@@ -127,45 +107,40 @@
 import { ref } from 'vue';
 import { useIntersectionObserver } from '@vueuse/core';
 
-import meta_lead_hunter from "../assets/projects/meta_lead_hunter.png";
-import streat from "../assets/projects/streat.png";
-import madiavo from "../assets/projects/madiavo.png";
-import presc from "../assets/projects/presc.png";
 import flash from "../assets/projects/flash-transfer.png";
 import horace from "../assets/projects/horace.png";
+import capitalplus from "../assets/projects/capitalplus.png"
+import dexturbo from "../assets/projects/dexturbo.png"
+import mentplace from "../assets/projects/mentplace.png"
 
 const projects = [
   {
-    title: "Meta Lead Hunter",
+    title: "Finance ERP",
     description:
-      "A lead generation and management platform for Meta Ads. Built with NextJs, Laravel and MySQL. I worked the database structure and the backend API.",
-    image: meta_lead_hunter,
-    link: "https://github.com/adeife16/meta-lead-hunter-backend",
-    technologies: ["Next.js", "Laravel", "MySQL"],
+      "An ERP platform for a financial asset management firm, features include Accounting, Inventory Management, and Reporting",
+    image: capitalplus,
+    demo: "https://erp.capitalplusmgt.com",
+    urlTitle: "View Demo",
+    technologies: ["Nuxt", "Typescript", "Laravel", "PostgreSQL", "Websockets"],
+    
   },
   {
-    title: "Streat",
+    title: "MentorPlace",
     description:
-      "Streat is a transparent, intuitive, and high-quality platform for managing and sharing recipes, leveraging structured data and AI for import, analysis, and community interaction. I worked on the api integration using Nextjs. The backend was built using Python FastAPI and Postgres.",
-    image: streat,
-    link: "https://github.com/adeife16/streat-frontend",
-    technologies: ["Next.js", "FastAPI", "PostgreSQL"],
+      "An African-focused marketplace where clients can book vetted career professionals for a single session or begin a renewable monthly mentorship",
+    image: mentplace,
+    demo: "https://mentplace.com",
+    urlTitle: "View Mentorplace",
+    technologies: ["Nuxt", "Typescript", "Laravel", "PostgreSQL"],
   },
   {
-    title: "Madiavo",
+    title: "Dexturbo",
     description:
-      "Madiavo is a full-featured customer relationship management app built with Laravel and Nextjs, supporting multi-role access, reports, leads, and more.",
-    image: madiavo,
-    link: "https://github.com/adeife16/madiavo-v2",
-    technologies: ["Next.js", "Laravel", "MySQL"],
-  },
-  {
-    title: "Presc",
-    description:
-      "Presc is a prescription management platform built with React, Nodejs and Postgres, supporting multi-role access, prescription management and clinical reports.",
-    image: presc,
-    link: "https://github.com/adeife16/Presc",
-    technologies: ["React", "Node.js", "PostgreSQL"],
+      "DexTurbo is a Web3 finance and digital asset platform providing web3 services such as tokennization, staking, and decentralized trading.",
+    image: dexturbo,
+    demo: "https://dexturbo.com",
+    urlTitle: "View Dexturbo",
+    technologies: ["Vuejs", "Inertia", "Laravel", "PostgreSQL", "Websockets", "Web3"],
   },
   {
     title: "Flash Transfer",
@@ -173,16 +148,16 @@ const projects = [
       "Flash Transfer is a cryptocurrency exchange platform built with Nextjs, Nodejs and MySQL. It features crypto currency exchange, non-custodial wallet management, and user management.",
     image: flash,
     link: "https://github.com/adeife16/flash-transfer",
-    technologies: ["Next.js", "Node.js", "MySQL"],
+    technologies: ["Next.js", "Node.js", "Postgres", "Websockets", "Web3" ],
   },
-  {
-    title: "Horace",
-    description:
-      "Horace is a multi-school management platform built with Nuxt3, Nodejs and MySQL. It supports multi-role access, school management, student management, teacher management, report generation, online exam management, and more.",
-    image: horace,
-    link: "https://github.com/adeife16/Horace-v2",
-    technologies: ["Nuxt.js", "Node.js", "MySQL"],
-  },
+  // {
+  //   title: "Horace",
+  //   description:
+  //     "Horace is a multi-school management platform built with Nuxt3, Nodejs and MySQL. It supports multi-role access, school management, student management, teacher management, report generation, online exam management, and more.",
+  //   image: horace,
+  //   link: "https://github.com/adeife16/Horace-v2",
+  //   technologies: ["Nuxt.js", "Node.js", "MySQL"],
+  // },
 ];
 
 const sectionRef = ref(null);

@@ -10,9 +10,6 @@
         class="text-center mb-20 transition-all duration-1000 transform"
         :class="isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'"
       >
-        <span class="inline-block py-1 px-3 rounded-full bg-emerald-500/10 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400 font-semibold text-xs tracking-widest uppercase mb-4">
-          Expertise
-        </span>
         <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold mt-2 text-slate-900 dark:text-white font-display">
           My Toolkit
         </h2>
@@ -155,7 +152,6 @@ import git from "../assets/icons/logos--git.svg";
 import linux from "../assets/icons/logos--linux-tux.svg";
 import nextjs from "../assets/icons/logos--nextjs.svg";
 import nuxtjs from "../assets/icons/logos--nuxt.svg";
-import capacitor from "../assets/icons/logos--capacitorjs.svg";
 import adonis from "../assets/icons/logos--adonisjs.svg";
 import express from "../assets/icons/express.png";
 
@@ -167,7 +163,6 @@ const frontendSkills = [
   { name: "Tailwind CSS", icon: tailwind },
   { name: "JavaScript", icon: javascript },
   { name: "TypeScript", icon: typescript },
-  { name: "Capacitor", icon: capacitor },
 ];
 
 const backendSkills = [
