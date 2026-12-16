@@ -8,7 +8,7 @@ export const careerTimeline = [
     organization: 'CapitalPlus Asset Management',
     role: 'Fullstack Developer',
     location: 'Lagos, NG',
-    dates: 'Feb 2026 – Present',
+    dates: 'Feb 2025 – Present',
     stack: ['Laravel', 'Nuxt', 'Vue.js', 'TypeScript', 'PostgreSQL', 'REST API'],
     highlights: [
       'Develop Laravel backend across 26+ API controllers covering Treasury, Accounting, Investments, KYC, Compliance, HR, and Document Management.',
@@ -22,7 +22,7 @@ export const careerTimeline = [
     organization: 'Apex Tech Services',
     role: 'Fullstack Developer',
     location: 'Lagos, NG',
-    dates: 'Oct 2021 – Dec 2025',
+    dates: 'Oct 2021 – Dec 2024',
     stack: ['Vue.js', 'React', 'Next.js', 'Node.js', 'Express.js', 'Laravel', 'PHP', 'SQL / NoSQL'],
     highlights: [
       'Designed, developed, and maintained scalable web applications and cross-platform mobile integrations tailored to diverse client requirements.',

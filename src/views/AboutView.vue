@@ -96,7 +96,6 @@
         <h2 id="skills-heading" class="text-section-heading text-ink m-0">
           Skills
         </h2>
-        <span class="meta-mono text-muted">Grouped by area</span>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12">
