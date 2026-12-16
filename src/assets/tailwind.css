@@ -2,52 +2,215 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  /* Quiet Editorial — Light (Warm Stone) */
+  --bg: #ECEAE4;
+  --surface: #E3E0D8;
+  --ink: #121212;
+  --ink-muted: #6B6A66;
+  --accent: #FF4F1F;
+  --accent-text: #C8350D;
+  --border: rgba(18, 18, 18, 0.14);
+  --border-strong: rgba(18, 18, 18, 0.3);
+
+  /* Fluid Type Scale */
+  --text-hero: clamp(3.25rem, 8.5vw, 7.25rem);
+  --text-page: clamp(2.5rem, 5.5vw, 4.75rem);
+  --text-index: clamp(1.625rem, 3.6vw, 3.25rem);
+  --text-h2: clamp(1.375rem, 2.2vw, 2rem);
+  --text-lead: clamp(1.125rem, 1.4vw, 1.375rem);
+  --text-body: clamp(1rem, 1.05vw, 1.0625rem);
+  --text-meta: 0.75rem;
+
+  /* Geometry & Motion */
+  --radius: 4px;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-reveal: 220ms;
+
+  color-scheme: light;
+}
+
+.dark {
+  /* Quiet Editorial — Dark */
+  --bg: #121212;
+  --surface: #1C1C1A;
+  --ink: #ECEAE4;
+  --ink-muted: #9A9891;
+  --accent: #FF4F1F;
+  --accent-text: #FF5C30;
+  --border: rgba(236, 234, 228, 0.14);
+  --border-strong: rgba(236, 234, 228, 0.3);
+
+  color-scheme: dark;
+}
+
 @layer base {
   html {
-    scroll-behavior: smooth;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: 'Hanken Grotesk', ui-sans-serif, system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
   }
 
   body {
-    @apply bg-gray-50 text-slate-800 dark:bg-dark dark:text-slate-200 transition-colors duration-300;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-size: var(--text-body);
+    line-height: 1.65;
+    margin: 0;
+    min-height: 100vh;
+    transition: background-color var(--duration-fast) var(--ease-editorial),
+      color var(--duration-fast) var(--ease-editorial);
   }
 
-  /* Custom Scrollbar for a premium feel */
-  ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+  h1, h2, h3, h4 {
+    font-family: 'Familjen Grotesk', ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    font-weight: 600;
   }
 
-  ::-webkit-scrollbar-track {
-    @apply bg-transparent;
+  ::selection {
+    background-color: var(--accent);
+    color: #121212;
   }
 
-  ::-webkit-scrollbar-thumb {
-    @apply bg-slate-300 dark:bg-slate-700 rounded-full transition-colors duration-300;
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    @apply bg-slate-400 dark:bg-slate-600;
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
   }
 }
 
-@layer utilities {
-  /* Glassmorphism utilities */
-  .glass {
-    @apply bg-white/70 backdrop-blur-lg border border-white/20 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)];
+@layer components {
+  .editorial-container {
+    width: 100%;
+    max-width: 84rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 4rem);
   }
 
-  .glass-dark {
-    @apply bg-dark-lighter/60 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.3)];
+  .editorial-section {
+    padding-block: clamp(3.5rem, 7vw, 6.5rem);
   }
 
-  .glass-panel {
-    @apply bg-white/80 dark:bg-dark-card/80 backdrop-blur-md border border-gray-100 dark:border-white/5 shadow-xl;
+  .text-hero {
+    font-family: 'Familjen Grotesk', ui-sans-serif, system-ui, sans-serif;
+    font-size: var(--text-hero);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 0.94;
   }
 
-  /* Text Gradients */
-  .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-gradientStart to-brand-gradientEnd;
+  .text-page-title {
+    font-family: 'Familjen Grotesk', ui-sans-serif, system-ui, sans-serif;
+    font-size: var(--text-page);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 0.98;
+  }
+
+  .text-index-title {
+    font-family: 'Familjen Grotesk', ui-sans-serif, system-ui, sans-serif;
+    font-size: var(--text-index);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.06;
+  }
+
+  .text-section-heading {
+    font-family: 'Familjen Grotesk', ui-sans-serif, system-ui, sans-serif;
+    font-size: var(--text-h2);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+  }
+
+  .text-lead {
+    font-family: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif;
+    font-size: var(--text-lead);
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+  }
+
+  .meta-mono {
+    font-family: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
+    font-size: var(--text-meta);
+    line-height: 1.4;
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .editorial-link {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--border-strong);
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+    transition: color var(--duration-fast) var(--ease-editorial),
+      text-decoration-color var(--duration-fast) var(--ease-editorial);
+  }
+
+  .editorial-link:hover {
+    color: var(--accent-text);
+    text-decoration-color: var(--accent);
+  }
+
+  .skip-link {
+    position: fixed;
+    left: -9999px;
+    top: 0.75rem;
+    z-index: 100;
+    background: var(--ink);
+    color: var(--bg);
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius);
+    font-family: 'Geist Mono', ui-monospace, monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+  }
+
+  .skip-link:focus {
+    left: 0.75rem;
+  }
+}
+
+/* Subtle upward reveal on scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity var(--duration-reveal) var(--ease-editorial),
+    transform var(--duration-reveal) var(--ease-editorial);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

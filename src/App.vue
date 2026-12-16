@@ -1,26 +1,19 @@
 <template>
-  <div :class="{ dark: isDark }">
-    <Navbar />
-    <Hero />
-    <About />
-    <Skills />
-    <Projects />
-    <Contact />
+  <div class="min-h-screen flex flex-col bg-bg text-ink">
+    <SiteHeader />
+    <main id="main-content" class="flex-1" tabindex="-1">
+      <RouterView />
+    </main>
+    <SiteFooter />
   </div>
 </template>
 
 <script setup>
-import { ref } from "vue";
-import Hero from "./components/Hero.vue";
-import About from "./components/About.vue";
-import Skills from "./components/Skills.vue";
-import Projects from "./components/Projects.vue";
-import Contact from "./components/Contact.vue";
-import Navbar from "./components/Navbar.vue";
+import { RouterView } from 'vue-router';
+import SiteHeader from './components/layout/SiteHeader.vue';
+import SiteFooter from './components/layout/SiteFooter.vue';
+import { useTheme } from './composables/useTheme';
 
-const isDark = ref(false);
-function toggleDark() {
-  isDark.value = !isDark.value;
-  document.documentElement.classList.toggle("dark", isDark.value);
-}
+// Initialize light/dark theme + OS preference listener at root
+useTheme();
 </script>
