@@ -9,12 +9,9 @@
 import capitalplusImg from '../assets/projects/capitalplus.webp';
 import flashTransferImg from '../assets/projects/flash-transfer.webp';
 import mentplaceImg from '../assets/projects/mentplace.webp';
-import madiavoImg from '../assets/projects/madiavo.webp';
-import prescImg from '../assets/projects/presc.webp';
-import horaceImg from '../assets/projects/horace.webp';
 import dexturboImg from '../assets/projects/dexturbo.webp';
-import metaLeadHunterImg from '../assets/projects/meta_lead_hunter.webp';
-import streatImg from '../assets/projects/streat.webp';
+import lerggaImg from '../assets/projects/lergga.png';
+import oshowoImg from '../assets/projects/oshowo-placeholder.svg';
 
 export const projects = [
   // =========================================================================
@@ -136,56 +133,42 @@ export const projects = [
   {
     code: 'P-01',
     kind: 'personal',
-    featured: true,
-    title: 'Horace V-2',
-    status: 'In Progress',
-    year: '[Year]',
-    dates: '[PLACEHOLDER: Year]',
-    image: horaceImg,
-    imageAlt: 'Horace V-2 school management platform interface',
-    stack: ['Nuxt 3', 'Node.js', 'MySQL'],
+    featured: false,
+    title: 'Lergga',
+    status: 'Live',
+    year: '2026',
+    dates: '2026',
+    image: lerggaImg,
+    imageAlt: 'Lergga multi-tenant investment operations platform preview placeholder',
+    stack: ['Nuxt 4', 'Vue 3', 'TypeScript', 'Express 5', 'PostgreSQL', 'Redis / BullMQ', 'Tailwind CSS'],
     summary:
-      'Multi-school management platform supporting multi-role access, student and teacher management, report generation, and online exams.',
+      'Multi-tenant investment operations platform for fund and financial-services teams, uniting IAM, KYC/AML compliance, double-entry general ledger, NAV valuation, treasury, HR, documents, and reporting across 24 backend modules and 55 staff views.',
     whyBuilt:
-      'Built to overcome architectural limitations from the first iteration of Horace and explore multi-tenant school workflows, role separation, and automated academic reporting.',
+      'Built as an end-to-end reference architecture for regulated financial operations where tenant isolation, maker-checker approvals, reversible financial postings, and tamper-evident audit trails must be enforced at the database layer rather than relying on application conventions alone.',
     learned:
-      '[PLACEHOLDER: Add key architectural or Nuxt 3 / Node.js lessons learned while building Horace V-2]',
-    demo: '',
-    codeUrl: 'https://github.com/adeife16/Horace-v2',
+      'Enforcing tenant isolation with PostgreSQL RLS and a non-superuser runtime role, guarding append-only hash-chained audits and immutable posted journals with database triggers, and preventing API/client drift via CI-verified OpenAPI contract generation.',
+    demo: 'https://lergga-cient.vercel.app',
+    codeUrl: 'https://github.com/adeife16/Lergga',
   },
   {
     code: 'P-03',
     kind: 'personal',
     featured: false,
-    title: 'Meta Lead Hunter',
-    status: 'Archived',
-    year: '[Year]',
-    dates: '[PLACEHOLDER: Year]',
-    image: metaLeadHunterImg,
-    imageAlt: 'Meta Lead Hunter interface preview',
-    stack: ['[PLACEHOLDER: Stack]'],
-    summary: '[PLACEHOLDER: One-sentence summary of Meta Lead Hunter.]',
-    whyBuilt: '[PLACEHOLDER: Explain why you built Meta Lead Hunter.]',
-    learned: '[PLACEHOLDER: Add key technical takeaways from this build.]',
-    demo: '',
-    codeUrl: '',
-  },
-  {
-    code: 'P-04',
-    kind: 'personal',
-    featured: false,
-    title: 'Streat',
-    status: 'In Progress',
-    year: '[Year]',
-    dates: '[PLACEHOLDER: Year]',
-    image: streatImg,
-    imageAlt: 'Streat application preview',
-    stack: ['[PLACEHOLDER: Stack]'],
-    summary: '[PLACEHOLDER: One-sentence summary of Streat.]',
-    whyBuilt: '[PLACEHOLDER: Explain why you built Streat.]',
-    learned: '[PLACEHOLDER: Add key technical takeaways from this build.]',
-    demo: '',
-    codeUrl: '',
+    title: 'Oshowo',
+    status: 'Live',
+    year: '2025',
+    dates: '2025',
+    image: oshowoImg,
+    imageAlt: 'Oshowo offline-first retail and POS platform preview placeholder',
+    stack: ['Node.js', 'Express 5', 'PostgreSQL', 'Kysely', 'Next.js 15', 'React Native / Expo', 'Tauri v2', 'SQLite'],
+    summary:
+      'Multi-tenant, offline-first retail management and Point-of-Sale (POS) platform spanning an Express 5/PostgreSQL event-sourced sync engine, Next.js 15 BFF admin dashboard, Expo mobile POS, Tauri v2 desktop POS, and shared TypeScript contracts.',
+    whyBuilt:
+      'Built to solve unreliable checkout connectivity, multi-store inventory drift, and floating-point currency errors for retail and wholesale businesses—allowing cashiers to ring up sales, print Bluetooth thermal receipts, and track stock completely offline with deterministic reconciliation.',
+    learned:
+      'Standardizing on integer minor-unit (kobo) accounting early eliminates rounding drift across discounts and split payments; extracting shared Zod contracts and an adapter-based sync engine keeps mobile, desktop, and server aligned; and a Next.js BFF with HttpOnly cookies and EdDSA JWTs closes XSS token-theft vectors.',
+    demo: 'https://oshowo-admin-web.vercel.app/',
+    codeUrl: 'https://github.com/adeife16/Oshowo',
   },
 ];
 

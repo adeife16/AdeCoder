@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" role="img" aria-label="Oshowo preview placeholder">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#262626" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="800" fill="#141414" />
+  <rect width="1280" height="800" fill="url(#grid)" opacity="0.6" />
+
+  <!-- Subtle frame -->
+  <rect x="48" y="48" width="1184" height="704" rx="8" fill="#1a1a1a" stroke="#2e2e2e" stroke-width="1.5" />
+
+  <!-- Top window bar -->
+  <line x1="48" y1="96" x2="1232" y2="96" stroke="#2e2e2e" stroke-width="1" />
+  <circle cx="76" cy="72" r="5" fill="#3a3a3a" />
+  <circle cx="96" cy="72" r="5" fill="#3a3a3a" />
+  <circle cx="116" cy="72" r="5" fill="#3a3a3a" />
+  <text x="1204" y="76" text-anchor="end" fill="#737373" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="1.5">PREVIEW PLACEHOLDER</text>
+
+  <!-- Abstract POS split layout -->
+  <rect x="76" y="124" width="760" height="600" rx="4" fill="#161616" stroke="#262626" stroke-width="1" />
+  <rect x="860" y="124" width="344" height="600" rx="4" fill="#161616" stroke="#262626" stroke-width="1" />
+
+  <!-- Right-hand cart wireframe lines -->
+  <rect x="888" y="156" width="160" height="10" rx="2" fill="#2e2e2e" />
+  <rect x="888" y="200" width="288" height="44" rx="4" fill="#1d1d1d" stroke="#262626" stroke-width="1" />
+  <rect x="888" y="260" width="288" height="44" rx="4" fill="#1d1d1d" stroke="#262626" stroke-width="1" />
+  <rect x="888" y="320" width="288" height="44" rx="4" fill="#1d1d1d" stroke="#262626" stroke-width="1" />
+  <rect x="888" y="644" width="288" height="48" rx="4" fill="#262626" />
+
+  <!-- Center label -->
+  <text x="456" y="406" text-anchor="middle" fill="#f5f5f5" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="56" font-weight="600" letter-spacing="-1.5">Oshowo</text>
+  <text x="456" y="448" text-anchor="middle" fill="#a3a3a3" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" letter-spacing="0.8">OFFLINE-FIRST RETAIL &amp; POS PLATFORM</text>
+  <text x="456" y="486" text-anchor="middle" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="1.2">SCREENSHOT COMING SOON</text>
+</svg>
