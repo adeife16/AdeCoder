@@ -11,7 +11,7 @@ import flashTransferImg from '../assets/projects/flash-transfer.webp';
 import mentplaceImg from '../assets/projects/mentplace.webp';
 import dexturboImg from '../assets/projects/dexturbo.webp';
 import lerggaImg from '../assets/projects/lergga.png';
-import oshowoImg from '../assets/projects/oshowo-placeholder.svg';
+import oshowoImg from '../assets/projects/oshowo.png';
 
 export const projects = [
   // =========================================================================
